@@ -11,6 +11,9 @@
   --border-hover: rgba(243, 241, 236, 0.2);
   --accent: #dfa35c;
   --accent-soft: rgba(223, 163, 92, 0.14);
+  --font-sans-jp: "Noto Sans JP Variable", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Noto Sans JP Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
