@@ -1,33 +1,54 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0c0e11;
-  --surface: #14171d;
-  --surface-elevated: #1b1f27;
-  --foreground: #f3f1ec;
-  --muted: #9aa1ad;
-  --muted-strong: #c8cdd6;
-  --border: rgba(243, 241, 236, 0.09);
-  --border-hover: rgba(243, 241, 236, 0.2);
-  --accent: #dfa35c;
-  --accent-soft: rgba(223, 163, 92, 0.14);
+  --paper: #f7f6f2;
+  --surface: #ffffff;
+  --ink: #0e0e0e;
+  --ink-muted: #52555c;
+  --ink-subtle: #767a83;
+  --rule: rgba(14, 14, 14, 0.14);
+  --rule-strong: #0e0e0e;
+  --accent: #d9381e;
+  --accent-soft: rgba(217, 56, 30, 0.12);
   --font-sans-jp: "Noto Sans JP Variable", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   --font-display: "Plus Jakarta Sans Variable", "Noto Sans JP Variable", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Dynamic accent themes controlled by AccentSwitcher */
+:root[data-accent="vermilion"] {
+  --accent: #d9381e;
+  --accent-soft: rgba(217, 56, 30, 0.12);
+}
+
+:root[data-accent="cobalt"] {
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.12);
+}
+
+:root[data-accent="emerald"] {
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.13);
+}
+
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg);
-  color: var(--foreground);
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
 body {
   min-height: 100%;
-  background-color: var(--bg);
-  color: var(--foreground);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans-jp), var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
 }
 
 .font-display {
@@ -39,76 +60,235 @@ body {
 }
 
 .container {
-  @apply mx-auto max-w-5xl px-5 sm:px-6;
+  @apply mx-auto max-w-6xl px-5 sm:px-8;
 }
 
-/* Accessible focus ring */
+/* Sharp accessible focus ring */
 a,
 button,
 [role="button"],
 input,
 textarea,
 select {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfa35c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0e11];
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f6f2];
 }
 
-/* Tactile dark surface with subtle top edge lighting */
-.surface-card {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.045) 0%,
-    rgba(255, 255, 255, 0.018) 100%
-  );
-  border: 1px solid var(--border);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 12px 32px -18px rgba(0, 0, 0, 0.75);
-  border-radius: 1.25rem;
+/* Crisp Swiss architectural card (pure white on paper) */
+.swiss-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
   transition:
     border-color 220ms ease,
-    transform 220ms ease,
-    background-color 220ms ease;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.surface-card-interactive:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-2px);
+.swiss-panel-interactive:hover {
+  border-color: var(--rule-strong);
+  transform: translate(-2px, -3px);
+  box-shadow: 5px 5px 0 0 var(--ink);
 }
 
-.section-kicker {
+/* Swiss typographic labels */
+.swiss-kicker {
   font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--ink-muted);
 }
 
-.tag-chip {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 9999px;
-  border: 1px solid rgba(243, 241, 236, 0.12);
-  background-color: rgba(255, 255, 255, 0.035);
-  padding: 0.2rem 0.65rem;
-  font-size: 0.75rem;
-  color: var(--muted-strong);
-}
-
-.level-badge {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 9999px;
-  border: 1px solid rgba(223, 163, 92, 0.28);
-  background-color: var(--accent-soft);
-  padding: 0.125rem 0.55rem;
+.swiss-index {
   font-family: var(--font-mono), monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  color: #f0c389;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  transition: color 200ms ease;
 }
 
-/* Subtle organic grain overlay */
-.bg-noise {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
-  background-size: 24px 24px;
+.swiss-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(14, 14, 14, 0.16);
+  background-color: var(--paper);
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.swiss-tag-dark {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(247, 246, 242, 0.22);
+  background-color: rgba(247, 246, 242, 0.06);
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: #f7f6f2;
+}
+
+/* Crisp Swiss buttons: solid black at rest, vivid accent on hover */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 0.8rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.8rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--ink);
+  color: var(--paper);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--accent);
+}
+
+/* Playful kinetic bounce for keyword letters */
+@keyframes letter-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-0.18em) rotate(-3deg);
+  }
+  70% {
+    transform: translateY(0.03em) rotate(1deg);
+  }
+}
+
+.wakuwaku-char {
+  display: inline-block;
+  transition: color 180ms ease;
+}
+
+.wakuwaku-trigger:hover .wakuwaku-char {
+  color: var(--accent);
+  animation: letter-hop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Kinetic marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Editorial entrance animation */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: reveal-up 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-reveal-delay-1 {
+  animation: reveal-up 680ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.animate-reveal-delay-2 {
+  animation: reveal-up 680ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.animate-reveal-delay-3 {
+  animation: reveal-up 680ms cubic-bezier(0.22, 1, 0.36, 1) 270ms both;
+}
+
+/* Scroll reveal transition */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal,
+  .animate-reveal-delay-1,
+  .animate-reveal-delay-2,
+  .animate-reveal-delay-3,
+  .marquee-track,
+  .wakuwaku-trigger:hover .wakuwaku-char {
+    animation: none;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

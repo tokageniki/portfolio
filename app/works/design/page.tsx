@@ -5,61 +5,67 @@ import { DESIGN_WORKS } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Design & Presentation",
-  description: "企画スライド、カードゲーム設計、自己分析レポート、認知科学×AI研究資料。",
+  description:
+    "企画スライド、カードゲーム設計、自己分析レポート、認知科学×AI研究資料。",
 };
 
 export default function DesignWorks() {
   return (
-    <main className="container py-14 md:py-20">
+    <main className="container py-12 md:py-16">
       <Link
         href="/works"
-        className="inline-flex items-center gap-1.5 text-sm text-[#9aa1ad] transition-colors hover:text-[#f3f1ec]"
+        className="inline-flex items-center gap-1.5 font-mono-label text-xs uppercase tracking-[0.14em] text-[#52555c] transition-colors hover:text-[#0e0e0e]"
       >
         <ArrowLeft className="h-4 w-4" />
-        <span>Works 一覧に戻る</span>
+        <span>BACK TO WORKS</span>
       </Link>
 
-      <p className="section-kicker mt-6">Works / 02</p>
-      <h1 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-        Design &amp; Presentation
-      </h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#9aa1ad] sm:text-base">
-        体験設計・企画提案・研究発表のために制作したスライドおよびドキュメント資料（PDF）です。
-      </p>
+      <header className="mt-6 border-b-2 border-[#0e0e0e] pb-6">
+        <div className="flex items-center gap-3">
+          <span className="swiss-index">01 / 02</span>
+          <span className="swiss-kicker">DESIGN &amp; PRESENTATION</span>
+        </div>
+        <h1 className="font-display mt-3 text-4xl font-bold tracking-[-0.035em] text-[#0e0e0e] sm:text-5xl">
+          Design &amp; Presentation
+        </h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#52555c] sm:text-base">
+          体験設計・企画提案・研究発表のために制作したスライドおよびドキュメント資料（PDF）です。
+        </p>
+      </header>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
+      <div className="mt-10 divide-y divide-[#0e0e0e]/15 border border-[#0e0e0e]/15 bg-white">
         {DESIGN_WORKS.map((item) => (
-          <article
+          <a
             key={item.id}
-            className="surface-card surface-card-interactive flex flex-col justify-between p-6"
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group grid gap-4 p-6 transition-colors hover:bg-[#0e0e0e] hover:text-[#f7f6f2] sm:grid-cols-12 sm:items-center sm:p-7"
           >
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="font-mono-label text-xs tracking-wider text-[#9aa1ad]">
-                  {item.category}
-                </span>
-                <FileText className="h-4 w-4 text-[#dfa35c]" />
-              </div>
-              <h2 className="font-display mt-3 text-xl font-semibold text-[#f3f1ec]">
+            <div className="flex items-center gap-3 sm:col-span-3">
+              <span className="swiss-index">{item.number}</span>
+              <span className="font-mono-label text-[11px] uppercase tracking-[0.12em] text-[#52555c] group-hover:text-[#b2b5bc]">
+                {item.category}
+              </span>
+            </div>
+
+            <div className="sm:col-span-6">
+              <h2 className="font-display text-xl font-bold tracking-[-0.02em]">
                 {item.title}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#c8cdd6]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#52555c] group-hover:text-[#c7cad0]">
                 {item.description}
               </p>
             </div>
 
-            <div className="mt-6 border-t border-white/10 pt-4">
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-medium text-[#f3f1ec] transition-colors hover:text-[#dfa35c]"
-              >
+            <div className="sm:col-span-3 sm:text-right">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em]">
+                <FileText className="h-4 w-4 text-[var(--accent)]" />
                 <span>PDF資料を見る</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
             </div>
-          </article>
+          </a>
         ))}
       </div>
     </main>

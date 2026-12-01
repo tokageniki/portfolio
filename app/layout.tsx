@@ -3,7 +3,6 @@ import "@fontsource-variable/noto-sans-jp";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
-import Background from "./components/Background";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import { PROFILE } from "@/data/portfolio";
@@ -48,8 +47,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--foreground)] antialiased">
-        <Background />
+      <body className="flex min-h-screen flex-col bg-[var(--paper)] text-[var(--ink)] antialiased">
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
