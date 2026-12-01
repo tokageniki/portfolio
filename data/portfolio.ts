@@ -26,6 +26,16 @@ export interface KeyFact {
   sub: string;
 }
 
+export interface HeroSlide {
+  id: string;
+  number: string;
+  src: string;
+  alt: string;
+  caption: string;
+  shortLabel: string;
+  objectPosition: string;
+}
+
 export interface TimelineItem {
   period: string;
   title: string;
@@ -160,6 +170,45 @@ export const KEY_FACTS: KeyFact[] = [
     label: "STATUS",
     value: "相談受付中",
     sub: "Webフロント実務インターン / 共同開発",
+  },
+];
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "dinosaur",
+    number: "01",
+    src: "/bg-hero.jpg",
+    alt: "博物館に展示された首長竜の骨格標本",
+    caption: "FIG. 01 — CURIOSITY & STRUCTURE",
+    shortLabel: "SKELETON",
+    objectPosition: "50% 50%",
+  },
+  {
+    id: "frog",
+    number: "02",
+    src: "/hero/frog-leaf.jpg",
+    alt: "緑の葉の陰からひょっこり覗く小さなカエル",
+    caption: "FIG. 02 — OBSERVATION & PLAY",
+    shortLabel: "FROG",
+    objectPosition: "50% 34%",
+  },
+  {
+    id: "cannon",
+    number: "03",
+    src: "/hero/cannon-model.jpg",
+    alt: "精巧に作られた大砲の展示模型",
+    caption: "FIG. 03 — CRAFT & MECHANICS",
+    shortLabel: "CANNON",
+    objectPosition: "50% 45%",
+  },
+  {
+    id: "jellyfish",
+    number: "04",
+    src: "/hero/jellyfish.jpg",
+    alt: "暗い水中で青白く光り漂うクラゲ",
+    caption: "FIG. 04 — WONDER & FLUIDITY",
+    shortLabel: "JELLYFISH",
+    objectPosition: "50% 48%",
   },
 ];
 
