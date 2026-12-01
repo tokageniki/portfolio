@@ -1,31 +1,81 @@
+import type { Metadata } from "next";
+import { JetBrains_Mono, Noto_Sans_JP, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
+import Background from "./components/Background";
+import Footer from "./components/Footer";
+import Navbar from "./components/Navbar";
+import { PROFILE } from "@/data/portfolio";
 
-export const metadata = {
-  title: "長田一輝 — Portfolio",
-  description: "Web × AI × Design — 学生エンジニアのポートフォリオ",
+const notoSansJp = Noto_Sans_JP({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-sans-jp",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000");
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${PROFILE.nameJa} (${PROFILE.nameEn}) — Portfolio`,
+    template: `%s | ${PROFILE.nameJa} — Portfolio`,
+  },
+  description: PROFILE.role,
+  openGraph: {
+    title: `${PROFILE.nameJa} (${PROFILE.nameEn}) — Portfolio`,
+    description: PROFILE.subTagline,
+    type: "website",
+    locale: "ja_JP",
+    images: [
+      {
+        url: "/bg-hero.jpg",
+        alt: `${PROFILE.nameEn} Portfolio`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PROFILE.nameJa} — Portfolio`,
+    description: PROFILE.subTagline,
+    images: ["/bg-hero.jpg"],
+  },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="ja">
-      <body className="min-h-screen bg-[var(--bg)] text-white antialiased">
-        <div className="container py-4">
-          <header className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-            <Link href="/" className="font-semibold tracking-wide">
-              Kazuki Nagata
-            </Link>
-            <nav className="flex gap-4 text-sm text-white/80">
-              <Link href="/works" className="hover:text-white">Works</Link>
-              <Link href="/about" className="hover:text-white">About</Link>
-              <Link href="/skills" className="hover:text-white">Skills</Link>
-              <Link href="/contact" className="hover:text-white">Contact</Link>
-            </nav>
-          </header>
-        </div>
-        {children}
+    <html
+      lang="ja"
+      className={`${notoSansJp.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
+    >
+      <body className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--foreground)] antialiased">
+        <Background />
+        <Navbar />
+        <div className="flex-1">{children}</div>
+        <Footer />
       </body>
     </html>
   );
 }
-

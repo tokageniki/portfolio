@@ -1,8 +1,8 @@
+import os
 import speech_recognition as sr
 import json
 import requests
 import simpleaudio
-import requests
  
  
 # 音声入力
@@ -22,7 +22,7 @@ while True:
               " {0}".format(e))
     else:  
         def talk_api(text):
-            apikey = "ZZeKzClYT6DKuwXIxt6thd4m6jFmj126"  #@param {type:"string",title:"キー入力"}
+            apikey = os.getenv("A3RT_API_KEY", "")
             talk_url = "https://api.a3rt.recruit.co.jp/talk/v1/smalltalk"
             payload = {"apikey": apikey, "query": text}
             response = requests.post(talk_url, data=payload)

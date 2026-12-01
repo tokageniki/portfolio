@@ -1,39 +1,111 @@
 @import "tailwindcss";
 
-/* App-wide primitives for the wireframe */
 :root {
-  --bg: #0b0b0d;
-  --surface: #121216;
-  --muted: #9aa3af;
-  --border: rgba(255,255,255,0.08);
+  --bg: #0c0e11;
+  --surface: #14171d;
+  --surface-elevated: #1b1f27;
+  --foreground: #f3f1ec;
+  --muted: #9aa1ad;
+  --muted-strong: #c8cdd6;
+  --border: rgba(243, 241, 236, 0.09);
+  --border-hover: rgba(243, 241, 236, 0.2);
+  --accent: #dfa35c;
+  --accent-soft: rgba(223, 163, 92, 0.14);
 }
 
-html, body {
-  height: 100%;
-  background: var(--bg);
-  color: white;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--foreground);
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--foreground);
+  font-family: var(--font-sans-jp), var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans-jp), sans-serif;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono), monospace;
 }
 
 .container {
-  @apply mx-auto max-w-6xl px-4;
+  @apply mx-auto max-w-5xl px-5 sm:px-6;
 }
 
-/* simple focus ring */
-a, button, [role="button"], input, textarea, select {
-  @apply focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-black;
+/* Accessible focus ring */
+a,
+button,
+[role="button"],
+input,
+textarea,
+select {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfa35c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0e11];
 }
 
-/* placeholder box (wireframe look) */
-.wf-card {
-  @apply rounded-2xl border border-white/10 bg-white/5;
+/* Tactile dark surface with subtle top edge lighting */
+.surface-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.018) 100%
+  );
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -18px rgba(0, 0, 0, 0.75);
+  border-radius: 1.25rem;
+  transition:
+    border-color 220ms ease,
+    transform 220ms ease,
+    background-color 220ms ease;
 }
 
-
-@keyframes spin-slow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+.surface-card-interactive:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
 }
 
-.animate-spin-slow {
-  animation: spin-slow 40s linear infinite;
+.section-kicker {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(243, 241, 236, 0.12);
+  background-color: rgba(255, 255, 255, 0.035);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  color: var(--muted-strong);
+}
+
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(223, 163, 92, 0.28);
+  background-color: var(--accent-soft);
+  padding: 0.125rem 0.55rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: #f0c389;
+}
+
+/* Subtle organic grain overlay */
+.bg-noise {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
 }
