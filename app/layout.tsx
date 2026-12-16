@@ -10,7 +10,7 @@ import { PROFILE } from "@/data/portfolio";
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   process.env.CF_PAGES_URL ??
-  "https://tokageniki-portfolio.workers.dev";
+  "https://portfolio.nagata-kzk.workers.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
