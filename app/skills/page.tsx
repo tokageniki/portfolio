@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { CERTIFICATES, SKILL_CATEGORIES } from "@/data/portfolio";
+import { CERTIFICATES, PROFILE, SKILL_CATEGORIES } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Skills",
-  description: "使用言語・フレームワーク・デザインツールおよび保有資格の一覧。",
+  description:
+    "実務・個人開発での技術スタック（TypeScript / Next.js、GitHub Actions、AWS、Supabase等）および保有資格の一覧。",
 };
 
 export default function Skills() {
   return (
-    <main className="container py-12 md:py-16">
+    <main className="container pb-6 pt-10 md:pb-10 md:pt-14">
       <header className="border-b-2 border-[#0e0e0e] pb-6">
         <div className="flex items-center gap-3">
           <span className="swiss-index">03</span>
@@ -17,8 +18,8 @@ export default function Skills() {
         <h1 className="font-display mt-3 text-4xl font-bold tracking-[-0.035em] text-[#0e0e0e] sm:text-5xl">
           スキル・保有資格
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#52555c] sm:text-base">
-          プログラミング・Webフロントエンド・生成AI・デザインツールまで、企画から実装を一貫して形にするための技術セットです。
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+          {PROFILE.primaryStack}。実務での開発・運用経験と個人制作での実装・デザインツールを、関与の程度とあわせて整理しています。
         </p>
       </header>
 
@@ -33,7 +34,7 @@ export default function Skills() {
               <h2 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-[#0e0e0e]">
                 {category.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#52555c]">
+              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
                 {category.description}
               </p>
             </div>
@@ -49,7 +50,7 @@ export default function Skills() {
                       {item.name}
                     </h3>
                     {item.level && (
-                      <div className="flex items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-2">
                         {item.levelScore && (
                           <span
                             aria-hidden="true"
@@ -67,14 +68,14 @@ export default function Skills() {
                             ))}
                           </span>
                         )}
-                        <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#52555c]">
+                        <span className="font-mono-label text-[11px] uppercase tracking-[0.08em] text-[var(--ink-muted)]">
                           {item.level}
                         </span>
                       </div>
                     )}
                   </div>
                   {item.note && (
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#52555c]">
+                    <p className="mt-2.5 text-xs leading-relaxed text-[var(--ink-muted)]">
                       {item.note}
                     </p>
                   )}
@@ -85,9 +86,9 @@ export default function Skills() {
         ))}
       </div>
 
-      <section className="mt-14">
+      <section className="mt-12">
         <div className="flex items-center gap-3 border-b-2 border-[#0e0e0e] pb-4">
-          <span className="swiss-index">04</span>
+          <span className="swiss-index">05</span>
           <span className="swiss-kicker">CERTIFICATES</span>
         </div>
         <div className="mt-4 divide-y divide-[#0e0e0e]/15 border border-[#0e0e0e]/15 bg-white">
@@ -102,7 +103,7 @@ export default function Skills() {
               <h3 className="font-display text-base font-bold text-[#0e0e0e] sm:col-span-5">
                 {cert.name}
               </h3>
-              <p className="text-sm text-[#52555c] sm:col-span-5 sm:text-right">
+              <p className="text-sm text-[var(--ink-muted)] sm:col-span-5 sm:text-right">
                 {cert.issuer}
               </p>
             </div>

@@ -25,7 +25,7 @@ export default function RevealOnScroll({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" },
     );
 
     observer.observe(el);

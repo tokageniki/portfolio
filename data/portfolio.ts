@@ -2,6 +2,7 @@ export interface ProfileInfo {
   nameJa: string;
   nameEn: string;
   role: string;
+  primaryStack: string;
   tagline: string;
   taglineEn: string;
   subTagline: string;
@@ -16,6 +17,12 @@ export interface ProfileInfo {
   email: string;
   githubUrl: string;
   githubHandle: string;
+  githubSubUrl: string;
+  githubSubHandle: string;
+  zennUrl: string;
+  zennHandle: string;
+  xUrl: string;
+  xHandle: string;
   instagramUrl: string;
   instagramHandle: string;
 }
@@ -36,6 +43,21 @@ export interface HeroSlide {
   objectPosition: string;
 }
 
+export interface ExperienceBullet {
+  title: string;
+  period?: string;
+  detail: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  organization: string;
+  statusNote: string;
+  summary: string;
+  items: ExperienceBullet[];
+}
+
 export interface TimelineItem {
   period: string;
   title: string;
@@ -53,7 +75,14 @@ export interface WebWork {
   title: string;
   category: string;
   role: string;
+  period?: string;
+  scale?: string;
+  outcome?: string;
+  outcomeDetail?: string;
+  thumbnail?: string;
+  thumbnailAlt?: string;
   summary: string;
+  detailText?: string;
   highlights: string[];
   tech: string[];
   links: WorkLink[];
@@ -115,61 +144,124 @@ export interface WorkCategorySummary {
   countLabel: string;
 }
 
+export interface AvailabilityRow {
+  label: string;
+  value: string;
+}
+
 export const PROFILE: ProfileInfo = {
   nameJa: "長田一輝",
   nameEn: "Kazuki Nagata",
-  role: "Web × AI × Design — 学生エンジニア",
+  role: "KDOT ソフトウェアエンジニア・インターン / TypeScript・Next.js × AI",
+  primaryStack: "TypeScript / Next.js — 実務で最も使っている技術",
   tagline: "一人ひとりに寄り添ったワクワクを提供する",
   taglineEn: "ENGINEERING HUMAN-CENTERED DELIGHT",
   subTagline:
-    "認知科学の視点と Web / AI の実装力を掛け合わせ、使う人の思考と感情に自然とフィットする体験を設計・開発しています。",
-  university: "千葉工業大学 情報変革科学部 認知情報科学科（2025年入学）",
-  universityShort: "千葉工業大学 認知情報科学科",
+    "TypeScript / Next.js を軸とした Web 開発と生成 AI 機能の実装を実務・チーム開発の両面で実践。認知科学の視点から、使う人の思考に自然とフィットする体験を設計しています。",
+  university: "千葉工業大学 情報変革科学部 認知情報科学科 2年（2025年入学）",
+  universityShort: "千葉工業大学 認知情報科学科 2年",
   focus: "メタ認知アプローチ・人間中心設計（HCI）・生成AI",
   bioShort:
-    "長田一輝 — 学生エンジニア。技術（Web / AI）とデザインを組み合わせ、「人に寄り添う体験」を設計・実装します。現在は千葉工業大学 情報変革科学部 認知情報科学科でメタ認知アプローチを学んでいます。",
+    "長田一輝 — 千葉工業大学 情報変革科学部 認知情報科学科 2年（2025年入学）。KDOT にてソフトウェアエンジニア・インターンとして問い合わせAI返信案生成や運用・CI改善に携わりながら、TypeScript / Next.js・生成AI・UIデザインの交差点でプロダクトを開発しています。",
   bioDetail: [
     "中学時代から UI デザインと Python プログラミングに親しみ、つくることを通じて「人が心地よく使える仕組み」を探求してきました。",
-    "N高等学校を卒業後、2025年に千葉工業大学 情報変革科学部 認知情報科学科へ進学。認知科学やメタ認知アプローチの視点を学びながら、Web フロントエンド・対話的 AI・ビジュアルデザインの交差点で制作を続けています。",
-    "技術単体の面白さにとどまらず、誰がどんな場面で触れるのかを想像しながら、試作・検証・改善を重ねるものづくりを大切にしています。",
+    "N高等学校を卒業後、2025年に千葉工業大学 情報変革科学部 認知情報科学科へ進学（現在2年）。認知科学やメタ認知アプローチを学びながら、大学のチーム開発や個人開発でも実践を続けています。",
+    "現在は KDOT のソフトウェアエンジニア・インターンとして、TypeScript / Next.js を中心に問い合わせAI返信案生成機能の実装、本番運用の可視性課題の調査・改善案設計、CI の切り分けと修正を担当しています。",
   ],
   nowStatus:
-    "Webフロント実務インターン／個人プロジェクトの共同開発を募集中です。ちょっとしたご相談でもお気軽にご連絡ください。",
-  availabilityShort: "フロント実務インターン / 共同開発 募集中",
+    "現在は KDOT にてソフトウェアエンジニア・インターンとして実務に携わっています。新規のご相談・共同開発などはメールよりお気軽にご連絡ください。",
+  availabilityShort: "KDOTで実務インターン中",
   interests: [
+    "TypeScript / Next.js",
     "UI / UX 改善",
     "アクセシビリティ",
     "対話的 AI / HCI",
     "生成 AI の実装と評価",
     "メタ認知アプローチ",
   ],
-  email: "tokatyan36@gmail.com",
-  githubUrl: "https://github.com/tokageniki",
-  githubHandle: "tokageniki",
+  email: "nagata.kzk@gmail.com",
+  githubUrl: "https://github.com/nagatakazuki318",
+  githubHandle: "nagatakazuki318",
+  githubSubUrl: "https://github.com/tokageniki",
+  githubSubHandle: "tokageniki",
+  zennUrl: "https://zenn.dev/nagata_kzk",
+  zennHandle: "@nagata_kzk",
+  xUrl: "https://x.com/niki3705",
+  xHandle: "@niki3705",
   instagramUrl: "https://www.instagram.com/tokageniki/",
   instagramHandle: "@tokageniki",
 };
 
 export const KEY_FACTS: KeyFact[] = [
   {
-    label: "AFFILIATION",
-    value: "千葉工業大学",
-    sub: "認知情報科学科（2025年入学）",
+    label: "PRIMARY STACK",
+    value: "TypeScript / Next.js",
+    sub: "実務で最も使っている技術",
   },
   {
-    label: "DISCIPLINES",
-    value: "Web × AI × UI",
-    sub: "Next.js / TypeScript / Python / Design",
+    label: "EXPERIENCE",
+    value: "実務インターン中",
+    sub: "KDOT ソフトウェアエンジニア・インターン",
+  },
+  {
+    label: "AFFILIATION",
+    value: "千葉工業大学 2年",
+    sub: "認知情報科学科（2025年入学）",
   },
   {
     label: "CERTIFICATES",
     value: "3 資格取得",
     sub: "G検定・基本情報技術者・ITパスポート",
   },
+];
+
+export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    label: "STATUS",
-    value: "相談受付中",
-    sub: "Webフロント実務インターン / 共同開発",
+    id: "kdot-intern",
+    role: "KDOT ソフトウェアエンジニア・インターン",
+    organization: "KDOT",
+    statusNote: "実務インターン中",
+    summary:
+      "問い合わせ対応を支援するAI返信案生成機能の実装をはじめ、本番運用の可視性課題の調査・改善案設計や CI の失敗切り分け・修正を担当しています。",
+    items: [
+      {
+        title: "Discogs 問い合わせAI",
+        period: "2026-11",
+        detail:
+          "問い合わせ文に対するAI返信案生成機能の実装を担当し、レビュー承認・マージまで完了。",
+      },
+      {
+        title: "Mercari Shops 問い合わせAI",
+        period: "2026-12",
+        detail:
+          "問い合わせへのAI返信案生成機能を実装し、PRマージおよび本番デプロイ済み。Webhook登録バッチを実行済み。Webhookで問い合わせを取り込み、AIが返信案を生成し、人が確認して送信する仕組みを担当。",
+      },
+      {
+        title: "運用・障害対応",
+        detail:
+          "本番運用で発生した可視性の課題を調査し、原因の切り分けと改善案の設計を担当。",
+      },
+      {
+        title: "CI 運用",
+        detail:
+          "GitHub Actions の失敗をログで切り分け、型・lint・テストの修正PRを複数マージ。",
+      },
+    ],
+  },
+];
+
+export const AVAILABILITY_CONDITIONS: AvailabilityRow[] = [
+  {
+    label: "開始時期",
+    value: "時期はご相談ください",
+  },
+  {
+    label: "稼働日数・時間",
+    value: "稼働日数はご相談ください",
+  },
+  {
+    label: "稼働形態",
+    value: "リモート・出社など内容に応じてご相談ください",
   },
 ];
 
@@ -214,8 +306,26 @@ export const HERO_SLIDES: HeroSlide[] = [
 
 export const TIMELINE: TimelineItem[] = [
   {
+    period: "2026-12",
+    title: "Mercari Shops 問い合わせAI マージ・デプロイ",
+    description:
+      "KDOT ソフトウェアエンジニア・インターンにて、問い合わせへのAI返信案生成機能のPRがマージ・本番デプロイされ、Webhook登録バッチを実行。",
+  },
+  {
+    period: "2026-11",
+    title: "Discogs 問い合わせAI PR承認",
+    description:
+      "KDOT ソフトウェアエンジニア・インターンにて、問い合わせ文に対するAI返信案生成機能のPRがレビュー承認・マージ。",
+  },
+  {
+    period: "2026-11",
+    title: "CIT LINK 交流イベント実運用",
+    description:
+      "認知情報科学実験２の6人チームで開発した異学年交流プラットフォーム「CIT LINK」を 2026-11-27 の交流イベント「スカーレット・リンク」で実運用。チーム全体の成果として事前調査301件・累計利用者102名・イベント24名参加・事後アンケート肯定的回答9割超（回答12件／参加24名）を記録。",
+  },
+  {
     period: "2025 – PRESENT",
-    title: "千葉工業大学 情報変革科学部 認知情報科学科",
+    title: "千葉工業大学 情報変革科学部 認知情報科学科 2年（2025年入学）",
     description:
       "認知科学と情報技術の融合領域を専攻。メタ認知アプローチや人間中心設計を学びながら、Web 開発・生成 AI・UI デザインを実践。",
   },
@@ -235,24 +345,63 @@ export const TIMELINE: TimelineItem[] = [
 
 export const WEB_WORKS: WebWork[] = [
   {
-    id: "reitaisai",
+    id: "cit-link",
     number: "01",
-    title: "博麗神社例大祭ホームページ",
-    category: "Web Design / Team",
-    role: "デザイン・複数コンテンツ制作（チーム参画）",
+    title: "CIT LINK（異学年交流プラットフォーム）",
+    category: "Web App / Team",
+    role: "ログイン機能、データベース設定、授業評価（選択項目追加・「参考になった」ボタン・トップページプレビュー）、サイト全体のリデザインと可読性改善、SEO設定",
+    period: "2026年秋",
+    scale: "認知情報科学実験２、6人チーム",
+    outcome:
+      "チーム全体の成果：事前調査301件 ／ 累計利用者102名 ／ 交流イベント24名参加・肯定的回答9割超",
+    outcomeDetail:
+      "チーム全体の成果：事前調査301件 ／ 累計利用者102名 ／ 交流イベント「スカーレット・リンク」24名参加・事後アンケート肯定的回答9割超（「とても楽しかった」66.7%＋「楽しかった」25.0%、回答12件／参加24名 ※回答母数が小さい点は留意事項）。補足（2026-12-16時点の運用数値）：スレッド8・投稿27・授業評価21件。",
+    thumbnail: "/works/thumbs/cit-link.png",
+    thumbnailAlt: "CIT LINK ログイン画面のスクリーンショット（個人情報を含まない公開画面）",
     summary:
-      "年間数万人が参加する大型イベントの公式サイト制作に参画。企画紹介ページや入場券販売ページなど複数コンテンツを担当。",
+      "異学年間の交流不足を課題に、1〜3年生301件の事前調査をもとに掲示板・授業評価・カレンダー・情報ポータルを備えたサイトを6人チームで開発。",
+    detailText:
+      "異学年間の交流不足（既存イベントの周知不足、学年間の情報格差、オンライン交流の場の不在）を課題に、1〜3年生301件の事前調査をもとに掲示板・授業評価・カレンダー・情報ポータルを備えたサイトをチーム開発した（以下の数値はすべてチーム全体の成果）。公開後は呼びかけと交流イベント「スカーレット・リンク」（24名参加）を実施し、累計利用者は102名に達した。イベント事後アンケートでは「とても楽しかった」66.7%＋「楽しかった」25.0%で肯定的回答が9割を超えた（回答12件／参加24名。回答母数が小さい点は留意事項）。残る課題は定期的な周知の難しさ、高学年の動機付け、利用者の学年偏り。",
     highlights: [
-      "大規模イベントの多様な来場者に向けて、情報導線と視認性を意識したページ構成を設計",
-      "チーム制作の中で企画紹介・チケット案内など複数セクションの制作・調整を担当",
+      "担当（GitHub履歴で確定）：ログイン機能、データベース設定",
+      "担当：授業評価（選択項目追加・「参考になった」ボタン PR #1・トップページプレビュー PR #2）",
+      "担当：サイト全体のリデザイン（PR #5）と可読性改善（PR #6）、SEO設定",
+      "チーム全体の成果補足（2026-12-16時点の運用数値）：スレッド8・投稿27・授業評価21件",
     ],
-    tech: ["Web Design", "UI/UX", "Team Production"],
-    links: [],
+    tech: ["Next.js", "TypeScript", "Supabase"],
+    links: [
+      { label: "公開サイトを見る", href: "https://cit-link-eta.vercel.app" },
+      { label: "GitHub", href: "https://github.com/nagatakazuki318/cit-link" },
+    ],
+    featured: true,
+  },
+  {
+    id: "cardgame-board",
+    number: "02",
+    title: "カードゲーム盤面",
+    category: "Web App / Solo",
+    role: "企画・UI設計・フロントエンド・Supabase連携（個人開発）",
+    period: "2026-12 公開確認",
+    scale: "個人開発",
+    outcome: "2画面同期対応・17デッキ / 165枚のカード画像・Supabase連携・Vercel公開",
+    thumbnail: "/works/thumbs/cardgame.png",
+    thumbnailAlt: "カードゲーム盤面のルーム入室・盤面UIのスクリーンショット",
+    summary:
+      "2画面でリアルタイム同期できるブラウザ上のカードゲーム盤面アプリ。17デッキ・165枚のカード画像と Supabase 連携を備え、Vercel で公開。",
+    highlights: [
+      "対戦ルームコードによる入室と2画面同期に対応した盤面 UI を個人開発で構築",
+      "17デッキ・165枚のカード画像を扱うデータ構成と Supabase 連携を実装し Vercel に公開",
+    ],
+    tech: ["TypeScript", "Next.js", "Supabase", "Vercel"],
+    links: [
+      { label: "公開サイトを見る", href: "https://card-game-ecru-iota.vercel.app" },
+      { label: "GitHub", href: "https://github.com/nagatakazuki318/cardgame" },
+    ],
     featured: true,
   },
   {
     id: "ai-image-gen",
-    number: "02",
+    number: "03",
     title: "好み特徴学習 × AI画像生成システム",
     category: "AI / Desktop App",
     role: "企画・アルゴリズム設計・GUI実装（個人制作）",
@@ -265,15 +414,15 @@ export const WEB_WORKS: WebWork[] = [
     tech: ["Python", "diffusers", "word2vec", "gensim", "Flet"],
     links: [
       {
-        label: "ソースコードを見る",
-        href: encodeURI("/works/ソースコード_長田一輝.txt"),
+        label: "GitHub",
+        href: "https://github.com/tokageniki/found-LOVE",
       },
     ],
     featured: true,
   },
   {
     id: "voice-dialogue",
-    number: "03",
+    number: "04",
     title: "音声認識 × VOICEVOX 会話システム",
     category: "HCI / Voice AI",
     role: "対話フロー設計・Python実装（個人制作）",
@@ -286,15 +435,15 @@ export const WEB_WORKS: WebWork[] = [
     tech: ["Python", "SpeechRecognition", "VOICEVOX", "REST API"],
     links: [
       {
-        label: "ソースコードを見る",
-        href: encodeURI("/works/音声認識.py"),
+        label: "GitHub",
+        href: "https://github.com/tokageniki/voice-recognition",
       },
     ],
     featured: true,
   },
   {
     id: "damage-site",
-    number: "04",
+    number: "05",
     title: "災害時多言語サポート検定（架空サイト）",
     category: "Frontend / UI Design",
     role: "ロゴ・UIデザイン・フロントエンド実装",
@@ -305,12 +454,14 @@ export const WEB_WORKS: WebWork[] = [
       "jQuery と slick-carousel を組み込んだフロントエンド実装",
     ],
     tech: ["HTML", "CSS", "JavaScript", "jQuery", "slick-carousel"],
-    links: [{ label: "デモを見る", href: "/works/DAMAGE/Home.html" }],
-    featured: true,
+    links: [
+      { label: "デモを見る", href: "/works/DAMAGE/Home.html" },
+      { label: "GitHub", href: "https://github.com/tokageniki/damage" },
+    ],
   },
   {
     id: "face-detection",
-    number: "05",
+    number: "06",
     title: "リアルタイム顔検出プロトタイプ",
     category: "Computer Vision",
     role: "画像処理実装（個人制作）",
@@ -323,10 +474,25 @@ export const WEB_WORKS: WebWork[] = [
     tech: ["Python", "OpenCV", "NumPy", "Caffe SSD"],
     links: [
       {
-        label: "ソースコードを見る",
-        href: encodeURI("/works/face recognize.py"),
+        label: "GitHub",
+        href: "https://github.com/tokageniki/face-recognition",
       },
     ],
+  },
+  {
+    id: "reitaisai",
+    number: "07",
+    title: "博麗神社例大祭ホームページ",
+    category: "Web Design / Team",
+    role: "デザイン・複数コンテンツ制作（チーム参画）",
+    summary:
+      "年間数万人が参加する大型イベントの公式サイト制作に参画。企画紹介ページや入場券販売ページなど複数コンテンツを担当。",
+    highlights: [
+      "大規模イベントの多様な来場者に向けて、情報導線と視認性を意識したページ構成を設計",
+      "チーム制作の中で企画紹介・チケット案内など複数セクションの制作・調整を担当",
+    ],
+    tech: ["Web Design", "UI/UX", "Team Production"],
+    links: [],
   },
 ];
 
@@ -413,7 +579,7 @@ export const WORK_CATEGORIES: WorkCategorySummary[] = [
     title: "Web / Programming",
     subtitle: "FRONTEND · AI · HCI",
     description:
-      "Web サイト制作、対話的 AI アプリ、音声対話や画像処理の実装プロジェクト。",
+      "チーム開発・個人開発の Web アプリ、対話的 AI、音声対話や画像処理の実装プロジェクト。",
     countLabel: `${WEB_WORKS.length} PROJECTS`,
   },
   {
@@ -441,20 +607,94 @@ export const WORK_CATEGORIES: WorkCategorySummary[] = [
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     number: "01",
-    title: "Programming Languages",
-    description: "AI・ツール実装から Web フロントエンド、インタラクティブ開発まで。",
+    title: "Development Practice",
+    description:
+      "実務インターンおよび個人開発での利用実績と関与範囲。",
     items: [
+      {
+        name: "TypeScript / Next.js",
+        level: "Proficient",
+        levelScore: 3,
+        note: "実務で最も使用",
+      },
+      {
+        name: "GitHub Actions",
+        level: "Working",
+        levelScore: 2,
+        note: "CI運用・失敗切り分け",
+      },
+      {
+        name: "AWS ECS / CloudWatch / IAM",
+        level: "Working",
+        levelScore: 2,
+        note: "運用・ログ調査",
+      },
+      {
+        name: "Neon / Postgres",
+        level: "Working",
+        levelScore: 2,
+        note: "実務で利用",
+      },
+      {
+        name: "Datadog",
+        level: "Working",
+        levelScore: 2,
+        note: "ログ調査",
+      },
+      {
+        name: "Slack連携",
+        level: "Working",
+        levelScore: 2,
+        note: "実務で利用",
+      },
+      {
+        name: "Cloudflare Workers",
+        level: "Working",
+        levelScore: 2,
+        note: "デプロイ運用",
+      },
+      {
+        name: "Supabase",
+        level: "Working",
+        levelScore: 2,
+        note: "個人開発で利用（RLSレビューとDB分離を実施・検証済み）",
+      },
+      {
+        name: "Webhook連携",
+        level: "Working",
+        levelScore: 2,
+        note: "実務で実装",
+      },
+      {
+        name: "Playwright",
+        level: "Working",
+        levelScore: 2,
+        note: "E2E・撮影で利用",
+      },
+      {
+        name: "Terraform",
+        level: "Learning",
+        levelScore: 1,
+        note: "planの読み取り",
+      },
+    ],
+  },
+  {
+    number: "02",
+    title: "Programming Languages",
+    description: "実務の TypeScript から AI・ツール実装、インタラクティブ開発まで。",
+    items: [
+      {
+        name: "TypeScript / JavaScript",
+        level: "Proficient",
+        levelScore: 3,
+        note: "実務・個人開発でのメイン言語（Next.js / 型安全な UI 実装）",
+      },
       {
         name: "Python",
         level: "Proficient",
         levelScore: 3,
         note: "生成 AI / 音声対話 / 画像処理プロトタイプ",
-      },
-      {
-        name: "TypeScript / JavaScript",
-        level: "Working",
-        levelScore: 2,
-        note: "Next.js / 型安全な UI 実装",
       },
       {
         name: "HTML / CSS",
@@ -471,15 +711,15 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    number: "02",
+    number: "03",
     title: "Web & AI Frameworks",
     description: "モダンなフロントエンド基盤と機械学習ライブラリの統合。",
     items: [
       {
         name: "Next.js / React",
-        level: "Working",
-        levelScore: 2,
-        note: "App Router・コンポーネント設計",
+        level: "Proficient",
+        levelScore: 3,
+        note: "App Router・コンポーネント設計（実務で最も使用）",
       },
       {
         name: "Tailwind CSS",
@@ -502,7 +742,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    number: "03",
+    number: "04",
     title: "Design & Creative Tools",
     description: "UI 設計・ロゴ・イラスト・発表資料まで一貫して視覚化。",
     items: [

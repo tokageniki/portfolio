@@ -11,16 +11,16 @@ export const metadata: Metadata = {
 
 export default function DesignWorks() {
   return (
-    <main className="container py-12 md:py-16">
+    <main className="container pb-6 pt-10 md:pb-10 md:pt-14">
       <Link
         href="/works"
-        className="inline-flex items-center gap-1.5 font-mono-label text-xs uppercase tracking-[0.14em] text-[#52555c] transition-colors hover:text-[#0e0e0e]"
+        className="inline-flex min-h-[44px] items-center gap-1.5 font-mono-label text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)] transition-colors hover:text-[#0e0e0e]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>BACK TO WORKS</span>
       </Link>
 
-      <header className="mt-6 border-b-2 border-[#0e0e0e] pb-6">
+      <header className="mt-4 border-b-2 border-[#0e0e0e] pb-6">
         <div className="flex items-center gap-3">
           <span className="swiss-index">01 / 02</span>
           <span className="swiss-kicker">DESIGN &amp; PRESENTATION</span>
@@ -28,12 +28,12 @@ export default function DesignWorks() {
         <h1 className="font-display mt-3 text-4xl font-bold tracking-[-0.035em] text-[#0e0e0e] sm:text-5xl">
           Design &amp; Presentation
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#52555c] sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
           体験設計・企画提案・研究発表のために制作したスライドおよびドキュメント資料（PDF）です。
         </p>
       </header>
 
-      <div className="mt-10 divide-y divide-[#0e0e0e]/15 border border-[#0e0e0e]/15 bg-white">
+      <div className="mt-8 divide-y divide-[#0e0e0e]/15 border border-[#0e0e0e]/15 bg-white">
         {DESIGN_WORKS.map((item) => (
           <a
             key={item.id}
@@ -44,7 +44,7 @@ export default function DesignWorks() {
           >
             <div className="flex items-center gap-3 sm:col-span-3">
               <span className="swiss-index">{item.number}</span>
-              <span className="font-mono-label text-[11px] uppercase tracking-[0.12em] text-[#52555c] group-hover:text-[#b2b5bc]">
+              <span className="font-mono-label text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)] group-hover:text-[#c2c5cc]">
                 {item.category}
               </span>
             </div>
@@ -53,13 +53,13 @@ export default function DesignWorks() {
               <h2 className="font-display text-xl font-bold tracking-[-0.02em]">
                 {item.title}
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#52555c] group-hover:text-[#c7cad0]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)] group-hover:text-[#d4d6db]">
                 {item.description}
               </p>
             </div>
 
             <div className="sm:col-span-3 sm:text-right">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em]">
+              <span className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em]">
                 <FileText className="h-4 w-4 text-[var(--accent)]" />
                 <span>PDF資料を見る</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

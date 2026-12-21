@@ -1,11 +1,11 @@
 const ITEMS: string[] = [
+  "TYPESCRIPT / NEXT.JS",
+  "AI REPLY GENERATION",
+  "CI & OPS IMPROVEMENT",
   "WEB FRONTEND",
-  "GENERATIVE AI",
-  "UI / UX DESIGN",
   "COGNITIVE SCIENCE",
   "HCI PROTOTYPING",
-  "NEXT.JS & TYPESCRIPT",
-  "PYTHON & DIFFUSERS",
+  "UI / UX DESIGN",
 ];
 
 export default function KineticMarquee() {

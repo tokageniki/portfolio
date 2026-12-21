@@ -31,21 +31,21 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#0e0e0e]/15 bg-[#f7f6f2]/90 backdrop-blur-md">
-      <div className="container flex h-16 items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 border-b border-[#0e0e0e]/15 bg-[#f7f6f2]">
+      <div className="container flex h-16 items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
-          className="group flex items-center gap-2.5 text-[#0e0e0e]"
+          className="group flex min-h-[44px] items-center gap-2 text-[#0e0e0e]"
         >
           <span
             aria-hidden="true"
-            className="inline-block h-2.5 w-2.5 bg-[var(--accent)] transition-transform duration-300 group-hover:rotate-45"
+            className="inline-block h-2.5 w-2.5 shrink-0 bg-[var(--accent)] transition-transform duration-300 group-hover:rotate-45"
           />
-          <span className="font-display text-sm font-bold uppercase tracking-[0.14em]">
+          <span className="font-display text-xs font-bold uppercase tracking-[0.12em] sm:text-sm sm:tracking-[0.14em]">
             {PROFILE.nameEn}
           </span>
-          <span className="font-mono-label hidden text-[11px] uppercase tracking-[0.16em] text-[#52555c] sm:inline">
+          <span className="font-mono-label hidden text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)] sm:inline">
             / {PROFILE.nameJa}
           </span>
         </Link>
@@ -63,15 +63,15 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex items-baseline gap-1.5 px-3.5 py-2 text-sm transition-colors ${
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 px-3.5 py-2 text-sm transition-colors ${
                     active
                       ? "bg-[#0e0e0e] font-semibold text-[#f7f6f2]"
                       : "text-[#0e0e0e] hover:bg-[#0e0e0e]/6"
                   }`}
                 >
                   <span
-                    className={`font-mono-label text-[10px] ${
-                      active ? "text-[var(--accent)]" : "text-[#767a83]"
+                    className={`font-mono-label text-[11px] ${
+                      active ? "text-[var(--accent)]" : "text-[var(--ink-subtle)]"
                     }`}
                   >
                     {item.number}
@@ -86,7 +86,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1.5 md:hidden">
           <AccentSwitcher />
           <button
             type="button"
@@ -94,7 +94,7 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#0e0e0e]/20 bg-white text-[#0e0e0e] transition-colors hover:border-[#0e0e0e]"
+            className="inline-flex h-11 w-11 items-center justify-center border border-[#0e0e0e]/20 bg-white text-[#0e0e0e] transition-colors hover:border-[#0e0e0e]"
           >
             {menuOpen ? (
               <X className="h-5 w-5" />
@@ -124,7 +124,7 @@ export default function Navbar() {
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center justify-between px-4 py-3.5 text-sm transition-colors ${
+                  className={`flex min-h-[48px] items-center justify-between px-4 py-3.5 text-sm transition-colors ${
                     active
                       ? "bg-[#0e0e0e] font-semibold text-[#f7f6f2]"
                       : "text-[#0e0e0e] hover:bg-[#f7f6f2]"
@@ -133,7 +133,7 @@ export default function Navbar() {
                   <span>{item.label}</span>
                   <span
                     className={`font-mono-label text-xs ${
-                      active ? "text-[var(--accent)]" : "text-[#767a83]"
+                      active ? "text-[var(--accent)]" : "text-[var(--ink-subtle)]"
                     }`}
                   >
                     {item.number}
