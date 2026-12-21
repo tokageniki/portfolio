@@ -11,16 +11,16 @@ export const metadata: Metadata = {
 
 export default function LearningWorks() {
   return (
-    <main className="container py-12 md:py-16">
+    <main className="container pb-6 pt-10 md:pb-10 md:pt-14">
       <Link
         href="/works"
-        className="inline-flex items-center gap-1.5 font-mono-label text-xs uppercase tracking-[0.14em] text-[#52555c] transition-colors hover:text-[#0e0e0e]"
+        className="inline-flex min-h-[44px] items-center gap-1.5 font-mono-label text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)] transition-colors hover:text-[#0e0e0e]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>BACK TO WORKS</span>
       </Link>
 
-      <header className="mt-6 border-b-2 border-[#0e0e0e] pb-6">
+      <header className="mt-4 border-b-2 border-[#0e0e0e] pb-6">
         <div className="flex items-center gap-3">
           <span className="swiss-index">01 / 03</span>
           <span className="swiss-kicker">LEARNING / CREATIVE</span>
@@ -28,17 +28,17 @@ export default function LearningWorks() {
         <h1 className="font-display mt-3 text-4xl font-bold tracking-[-0.035em] text-[#0e0e0e] sm:text-5xl">
           Learning / Creative
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#52555c] sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
           イラストやアニメーション制作の学習過程・ビジュアル習作の記録です。
         </p>
       </header>
 
-      <section className="mt-12">
+      <section className="mt-10">
         <div className="flex items-baseline justify-between border-b border-[#0e0e0e]/15 pb-3">
           <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0e0e0e]">
             イラスト学習の記録
           </h2>
-          <span className="font-mono-label text-xs uppercase tracking-[0.14em] text-[#52555c]">
+          <span className="font-mono-label text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
             {String(ILLUSTRATION_WORKS.length).padStart(2, "0")} WORKS
           </span>
         </div>
@@ -75,16 +75,16 @@ export default function LearningWorks() {
                     href={encodeURI(item.src)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-label text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0e0e0e] transition-colors hover:text-[var(--accent)]"
+                    className="inline-flex min-h-[44px] items-center gap-1 font-mono-label text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0e0e0e] transition-colors hover:text-[var(--accent)]"
                   >
                     <span>ORIGINAL</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
-                <h3 className="font-display mt-2 text-lg font-bold text-[#0e0e0e]">
+                <h3 className="font-display mt-1 text-lg font-bold text-[#0e0e0e]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#52555c]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                   {item.description}
                 </p>
               </div>
@@ -93,12 +93,12 @@ export default function LearningWorks() {
         </div>
       </section>
 
-      <section className="mt-16">
+      <section className="mt-14">
         <div className="flex items-baseline justify-between border-b border-[#0e0e0e]/15 pb-3">
           <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0e0e0e]">
             動画・アニメーション習作
           </h2>
-          <span className="font-mono-label text-xs uppercase tracking-[0.14em] text-[#52555c]">
+          <span className="font-mono-label text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
             {String(VIDEO_WORKS.length).padStart(2, "0")} VIDEOS
           </span>
         </div>
@@ -124,7 +124,7 @@ export default function LearningWorks() {
                 <h3 className="font-display mt-2 text-lg font-bold text-[#0e0e0e]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#52555c]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                   {item.description}
                 </p>
               </div>

@@ -20,6 +20,7 @@ export default function HeroInteractiveVisual() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [fullColor, setFullColor] = useState<boolean>(false);
   const [paused, setPaused] = useState<boolean>(false);
+  const [isTouchDevice, setIsTouchDevice] = useState<boolean>(false);
   const [pointer, setPointer] = useState<PointerState>({
     x: 0,
     y: 0,
@@ -27,6 +28,14 @@ export default function HeroInteractiveVisual() {
     pctY: 50,
     active: false,
   });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: none), (pointer: coarse)");
+    const update = (): void => setIsTouchDevice(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -38,17 +47,20 @@ export default function HeroInteractiveVisual() {
 
   const currentSlide = HERO_SLIDES[activeIndex];
 
-  const handlePrev = (): void => {
+  const handlePrev = (e: React.MouseEvent<HTMLButtonElement>): void => {
+    e.stopPropagation();
     setActiveIndex(
       (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
     );
   };
 
-  const handleNext = (): void => {
+  const handleNext = (e: React.MouseEvent<HTMLButtonElement>): void => {
+    e.stopPropagation();
     setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>): void => {
+    if (isTouchDevice) return;
     const el = containerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -61,6 +73,12 @@ export default function HeroInteractiveVisual() {
 
   const handleMouseLeave = (): void => {
     setPointer((prev) => ({ ...prev, active: false }));
+  };
+
+  const handleImageTap = (): void => {
+    if (isTouchDevice) {
+      setFullColor((prev) => !prev);
+    }
   };
 
   const tiltX = pointer.active ? ((pointer.pctY - 50) / 50) * -2.2 : 0;
@@ -82,7 +100,8 @@ export default function HeroInteractiveVisual() {
           ref={containerRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="group relative aspect-[16/10] w-full cursor-crosshair overflow-hidden select-none"
+          onClick={handleImageTap}
+          className="group relative aspect-[16/10] w-full cursor-pointer overflow-hidden select-none md:cursor-crosshair"
         >
           {/* Base monochrome / color layer with smooth crossfade */}
           {HERO_SLIDES.map((slide, idx) => {
@@ -97,7 +116,9 @@ export default function HeroInteractiveVisual() {
                 sizes="(max-width: 768px) 100vw, 660px"
                 style={{ objectPosition: slide.objectPosition }}
                 className={`object-cover transition-all duration-700 ${
-                  isCurrent ? "opacity-100 scale-100" : "pointer-events-none opacity-0 scale-[1.03]"
+                  isCurrent
+                    ? "opacity-100 scale-100"
+                    : "pointer-events-none opacity-0 scale-[1.03]"
                 } ${
                   fullColor
                     ? "grayscale-0 contrast-[1.05] saturate-[1.12]"
@@ -107,8 +128,8 @@ export default function HeroInteractiveVisual() {
             );
           })}
 
-          {/* Interactive color spotlight reveal layer following pointer */}
-          {!fullColor && (
+          {/* Interactive color spotlight reveal layer following pointer (desktop hover) */}
+          {!fullColor && !isTouchDevice && (
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 transition-opacity duration-300"
@@ -130,7 +151,7 @@ export default function HeroInteractiveVisual() {
           )}
 
           {/* Subtle crosshair ring following pointer */}
-          {!fullColor && pointer.active && (
+          {!fullColor && !isTouchDevice && pointer.active && (
             <div
               aria-hidden="true"
               className="pointer-events-none absolute h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--accent)]/85 transition-opacity duration-150"
@@ -139,47 +160,52 @@ export default function HeroInteractiveVisual() {
           )}
 
           {/* Top-right slide counter badge */}
-          <div className="pointer-events-none absolute right-3 top-3 bg-[#0e0e0e]/80 px-2.5 py-1 font-mono-label text-[10px] tracking-[0.16em] text-[#f7f6f2] backdrop-blur-sm">
+          <div className="pointer-events-none absolute right-3 top-3 bg-[#0e0e0e]/85 px-2.5 py-1 font-mono-label text-[11px] tracking-[0.14em] text-[#f7f6f2] backdrop-blur-sm">
             <span className="text-[var(--accent)]">{currentSlide.number}</span>
-            <span className="text-[#8d9098]">
+            <span className="text-[#b2b5bc]">
               {" "}
               / {String(HERO_SLIDES.length).padStart(2, "0")}
             </span>
           </div>
 
-          {/* Idle hint pill */}
+          {/* Idle hint pill (hover on desktop, tap guidance on touch devices) */}
           {!fullColor && !pointer.active && (
-            <div className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-[#0e0e0e]/85 px-2.5 py-1 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#f7f6f2] backdrop-blur-sm">
-              <Sparkles className="h-3 w-3 text-[var(--accent)]" />
-              <span>HOVER TO REVEAL COLOR</span>
+            <div className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-[#0e0e0e]/90 px-2.5 py-1.5 font-mono-label text-[11px] uppercase tracking-[0.12em] text-[#f7f6f2] backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span className="hidden [@media(hover:hover)]:inline">
+                HOVER TO REVEAL COLOR
+              </span>
+              <span className="inline [@media(hover:hover)]:hidden">
+                タップでカラー表示
+              </span>
             </div>
           )}
 
-          {/* Prev / Next arrows */}
-          <div className="absolute bottom-3 right-3 flex items-center gap-1">
+          {/* Prev / Next arrows (44px minimum touch target) */}
+          <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
             <button
               type="button"
               onClick={handlePrev}
               aria-label="前の写真へ"
-              className="inline-flex h-8 w-8 items-center justify-center border border-white/25 bg-[#0e0e0e]/80 text-[#f7f6f2] backdrop-blur-sm transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+              className="inline-flex h-11 w-11 items-center justify-center border border-white/30 bg-[#0e0e0e]/85 text-[#f7f6f2] backdrop-blur-sm transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               type="button"
               onClick={handleNext}
               aria-label="次の写真へ"
-              className="inline-flex h-8 w-8 items-center justify-center border border-white/25 bg-[#0e0e0e]/80 text-[#f7f6f2] backdrop-blur-sm transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+              className="inline-flex h-11 w-11 items-center justify-center border border-white/30 bg-[#0e0e0e]/85 text-[#f7f6f2] backdrop-blur-sm transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-5 w-5" />
             </button>
           </div>
         </div>
 
-        <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 font-mono-label text-[11px] uppercase tracking-[0.14em] text-[#d4d6db]">
+        <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.12em] text-[#e0e2e6]">
           <div className="flex items-center gap-3">
             <span>{currentSlide.caption}</span>
-            <span className="hidden text-[#8d9098] sm:inline">
+            <span className="hidden text-[#a7aab3] sm:inline">
               [{String(pointer.pctX).padStart(2, "0")},{" "}
               {String(pointer.pctY).padStart(2, "0")}]
             </span>
@@ -188,7 +214,8 @@ export default function HeroInteractiveVisual() {
           <button
             type="button"
             onClick={() => setFullColor((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 border border-white/25 px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#f7f6f2] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+            aria-pressed={fullColor}
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-white/35 px-3.5 py-2 text-[11px] font-semibold tracking-[0.14em] text-[#f7f6f2] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
           >
             <span>{fullColor ? "MODE: COLOR" : "MODE: MONO"}</span>
           </button>
@@ -213,7 +240,7 @@ export default function HeroInteractiveVisual() {
               className={`group relative overflow-hidden border text-left transition-all ${
                 active
                   ? "border-[#0e0e0e] ring-1 ring-[#0e0e0e]"
-                  : "border-[#0e0e0e]/20 opacity-70 hover:border-[#0e0e0e] hover:opacity-100"
+                  : "border-[#0e0e0e]/20 opacity-80 hover:border-[#0e0e0e] hover:opacity-100"
               }`}
             >
               <div className="relative aspect-[16/9] w-full bg-[#0e0e0e]">
@@ -231,16 +258,18 @@ export default function HeroInteractiveVisual() {
                 />
               </div>
               <div
-                className={`flex items-center justify-between px-2 py-1 font-mono-label text-[9px] uppercase tracking-[0.12em] transition-colors ${
+                className={`flex items-center justify-between gap-1 px-2 py-1.5 font-mono-label text-[11px] uppercase tracking-[0.06em] transition-colors ${
                   active
                     ? "bg-[#0e0e0e] text-[#f7f6f2]"
-                    : "bg-white text-[#52555c]"
+                    : "bg-white text-[var(--ink-muted)]"
                 }`}
               >
                 <span className={active ? "text-[var(--accent)]" : ""}>
                   {slide.number}
                 </span>
-                <span className="truncate">{slide.shortLabel}</span>
+                <span className="hidden truncate sm:inline">
+                  {slide.shortLabel}
+                </span>
               </div>
             </button>
           );

@@ -33,7 +33,7 @@ export default function CopyEmailButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-2 border px-5 py-3 text-sm font-semibold tracking-wide transition-colors ${styleClasses}`}
+      className={`inline-flex min-h-[44px] items-center gap-2 border px-5 py-3 text-sm font-semibold tracking-wide transition-colors ${styleClasses}`}
     >
       {copied ? (
         <>

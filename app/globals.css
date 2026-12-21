@@ -4,8 +4,8 @@
   --paper: #f7f6f2;
   --surface: #ffffff;
   --ink: #0e0e0e;
-  --ink-muted: #52555c;
-  --ink-subtle: #767a83;
+  --ink-muted: #4a4e57;
+  --ink-subtle: #595d66;
   --rule: rgba(14, 14, 14, 0.14);
   --rule-strong: #0e0e0e;
   --accent: #d9381e;
@@ -44,6 +44,18 @@ body {
   font-family: var(--font-sans-jp), var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+section[id],
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+h1,
+h2,
+h3 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 ::selection {
