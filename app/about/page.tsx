@@ -28,9 +28,9 @@ export default function About() {
       <div className="mt-10 grid gap-10 md:grid-cols-12 md:items-start">
         <aside className="md:col-span-5">
           <figure className="border border-[#0e0e0e] bg-[#0e0e0e]">
-            <div className="relative aspect-[4/5] w-full overflow-hidden">
+            <div className="relative aspect-square w-full overflow-hidden">
               <Image
-                src="/bg-profile.jpg"
+                src="/profile-main.jpg"
                 alt={`${PROFILE.nameJa}のプロフィール写真`}
                 fill
                 priority
@@ -76,6 +76,31 @@ export default function About() {
               </dd>
             </div>
           </dl>
+
+          <figure className="mt-5 border border-[#0e0e0e]/15 bg-white p-3.5">
+            <div className="grid grid-cols-[128px_1fr] items-center gap-4 sm:grid-cols-[152px_1fr]">
+              <div className="relative aspect-square w-full overflow-hidden border border-[#0e0e0e]/15">
+                <Image
+                  src="/profile-sub.jpg"
+                  alt={`${PROFILE.nameJa}のサブ写真（犬と写ったカラー写真）`}
+                  fill
+                  sizes="(max-width: 640px) 128px, 152px"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div>
+                <p className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-subtle)]">
+                  SUB PORTRAIT
+                </p>
+                <p className="font-display mt-1 text-sm font-bold text-[#0e0e0e]">
+                  {PROFILE.nameJa}
+                </p>
+                <p className="mt-1.5 font-mono-label text-[11px] uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+                  OFF-SHOT / COLOR
+                </p>
+              </div>
+            </div>
+          </figure>
         </aside>
 
         <div className="space-y-8 md:col-span-7">

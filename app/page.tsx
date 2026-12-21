@@ -253,9 +253,9 @@ export default function Home() {
           <div className="mt-10 grid gap-10 md:grid-cols-12 md:items-center md:gap-12">
             <div className="md:col-span-5">
               <figure className="group border border-white/20 bg-[#171717]">
-                <div className="relative aspect-[4/5] w-full overflow-hidden">
+                <div className="relative aspect-square w-full overflow-hidden">
                   <Image
-                    src="/bg-profile.jpg"
+                    src="/profile-main.jpg"
                     alt={`${PROFILE.nameJa}のプロフィール写真`}
                     fill
                     sizes="(max-width: 768px) 100vw, 440px"
