@@ -302,6 +302,7 @@ export default function SelectedWorksSection() {
 
                 {(selectedWork.period ||
                   selectedWork.scale ||
+                  selectedWork.outcomeDetail ||
                   selectedWork.outcome) && (
                   <dl className="grid gap-3 border border-[#0e0e0e]/15 bg-white p-4 sm:grid-cols-2">
                     {selectedWork.period && (
@@ -324,13 +325,13 @@ export default function SelectedWorksSection() {
                         </dd>
                       </div>
                     )}
-                    {selectedWork.outcome && (
+                    {(selectedWork.outcomeDetail || selectedWork.outcome) && (
                       <div className="sm:col-span-2">
                         <dt className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-subtle)]">
                           OUTCOME
                         </dt>
                         <dd className="mt-1 text-sm leading-relaxed text-[#0e0e0e]">
-                          {selectedWork.outcome}
+                          {selectedWork.outcomeDetail ?? selectedWork.outcome}
                         </dd>
                       </div>
                     )}
@@ -345,7 +346,7 @@ export default function SelectedWorksSection() {
                     {selectedWork.role}
                   </p>
                   <p className="mt-2.5 text-sm leading-7 text-[#3a3d42]">
-                    {selectedWork.summary}
+                    {selectedWork.detailText ?? selectedWork.summary}
                   </p>
                 </div>
 

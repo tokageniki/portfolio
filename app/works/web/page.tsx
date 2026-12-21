@@ -94,12 +94,12 @@ export default function WebWorks() {
 
             <div className="md:col-span-7">
               <p className="text-sm leading-7 text-[#2b2e33] sm:text-base">
-                {work.summary}
+                {work.detailText ?? work.summary}
               </p>
 
-              {work.outcome && (
+              {(work.outcomeDetail || work.outcome) && (
                 <p className="mt-4 border-l-2 border-[var(--accent)] bg-[#f7f6f2] px-4 py-2.5 text-sm leading-relaxed text-[#0e0e0e]">
-                  {work.outcome}
+                  {work.outcomeDetail ?? work.outcome}
                 </p>
               )}
 

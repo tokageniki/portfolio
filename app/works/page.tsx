@@ -136,6 +136,11 @@ export default function WorksIndex() {
                 <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                   {work.summary}
                 </p>
+                {work.outcome && (
+                  <p className="mt-3 border-l-2 border-[var(--accent)] bg-[#f7f6f2] px-3 py-2 text-xs leading-relaxed text-[#2b2e33]">
+                    {work.outcome}
+                  </p>
+                )}
               </div>
 
               {work.links.length > 0 && (
